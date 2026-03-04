@@ -1,0 +1,22 @@
+def count_rotations(arr):
+
+    low = 0                          # starting index
+    high = len(arr) - 1              # ending index
+
+    while low < high:                # loop until one element remains
+
+        mid = (low + high) // 2      # find middle index
+
+        # If middle element is greater than last element
+        if arr[mid] > arr[high]:
+            low = mid + 1            # minimum must be in right half
+
+        else:
+            high = mid               # minimum is in left half (including mid)
+
+    return low                       # index of minimum = number of rotations
+
+
+# Example
+arr = [7,8,9,1,2,3,4,5,6]   # rotated sorted array
+print(count_rotations(arr))
